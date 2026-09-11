@@ -6,13 +6,18 @@ This repo is a rewrite of a monolith `old SKILL.md` into separate files. Goal: m
 - Maintain a strict decision making framework. Terms across files must be repeated, no synonyms.
 - Strict simplified technical English in all prose and skill text. No phrasal verbs. One name for one thing, one word - one meaning. No marketing bullshit talk. American spelling. Active voice. Use verbs for actions. No stacked auxiliaries. No -ing for main verb. Sentence length hard cap at 25 words. No semicolons in prose. One topic per paragraph
 
+Install: the repo is the skill directory. `~/.agents/skills/unit-testing-standards` links here, `~/.claude/skills/unit-testing-standards` links to that. Edits are live. `SKILL.md` sets `disable-model-invocation: true`, so only `/unit-testing-standards` loads the skill.
+
 Files:
 
-- `old SKILL.md` - reference. Must not be edited.
-- `SKILL.md` - core and navigation. Mostly complete. Missing: Agent workflows and general usage guidance.
+- `old SKILL.md` - reference. Must not be edited. Ships inside the skill directory, so an agent can find it and follow stale rules.
+- `SKILL.md` - core and navigation. Mostly complete. Missing: agent workflows, general usage guidance, review checklist from `old SKILL.md`. Rules list labels each referenced file exists or missing.
 - `naming.md` - Complete.
 - `test-names.md` - A list of test names to test against `naming.md`. Internal use only
 - `what-to-test.md` - Populated but redundant for usecase. Needs review and cuts.
-- Rest: not touched.
+- `codestyle.jest.md` - Scaffold. Marked draft, asks the agent for feedback after use. Needs review, cuts and jest API check. Added: factory file location rule (public API type factory needs its own `.mock.ts` file, private type factory stays inline).
+- Not created, but referenced by `SKILL.md`: `new-angular-suite`, `components`, `mocking-pattern` for each runner, plus `codestyle` for vitest and jasmine.
+
+Open question: `codestyle.jest.md` holds three runner specific lines. One `codestyle.md` plus a short per-runner appendix may cost fewer tokens than three near-copies.
 
 Update this list as you make changes. If more than a single sentence, do three iterative passes of rigorous self-review to compact changes.
