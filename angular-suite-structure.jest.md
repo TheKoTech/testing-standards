@@ -4,8 +4,8 @@
 
 Tests are structured in 3 phases: 
 
-- Declare. Deifne and type all dependencies. Redefining per test creates boilerplate and reduces maintainability. Untyped mocks break on refactor.
-- Baseline. Assign empty values to mocks like `''`, `id: 0`, `[]`. Empty values are used as a minimal setup for tests, must not be used for assertion.
+- Declare. Define and type all dependencies. Redefining per test creates boilerplate and reduces maintainability. Untyped mocks break on refactor.
+- Baseline. Assign empty values to mocks like `''`, `id: 0`, `[]`. Empty values are used as a minimal setup for tests and must not be used for assertion.
 - Specialize. All test-specific values, mocks and actions must be contained within the test.
 
 Tested entity and mocks are defined once and reassigned per test. It reduces boilerplate and improves maintainability.
@@ -49,9 +49,10 @@ describe('UserService', () => {
 });
 ```
 
-When creating a new suite, first create a single temporary test case to check suite is configured correctly. Failing full tests from the start waste time on debugging.
+When creating a new suite, first create a single temporary test case to check suite is configured correctly. A full test that fails from the start wastes time on debugging.
 
 ```ts
+// todo: remove
 it('temp: should create', () => {
   service = ngMocks.findInstance(MyService);
   expect(service).toBeTruthy()

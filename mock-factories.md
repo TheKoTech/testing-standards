@@ -2,9 +2,9 @@
 
 > **Draft.** This file is under development. After you apply it, report to the user: rules you found unclear, rules that conflict with another file, and rules you ignored with the reason.
 
-A mock factory creates an empty instance that satisfies a type, but allows to override all parameters. The values must be empty to let a suite pass, but be generic so that they are not used to assert.
+A mock factory creates an empty instance that satisfies a type, but lets you override all parameters. The values must be empty to let a suite pass, but be generic so that they are not used to assert.
 
-Mock factories improve maintainability, readability and reduce boilerplate. When the type changes, the factory defines a new empty value so that all tests relying on the type pass. When mocking complex types, consumer only specifies fields they need or none at all.
+Mock factories improve maintainability and readability, and reduce boilerplate. When the type changes, the factory defines a new empty value so that all tests relying on the type pass. When mocking complex types, consumer only specifies fields they need or none at all.
 
 ```ts
 const mockImage = (image: Partial<Image> = {}): Image => ({
@@ -16,14 +16,14 @@ const mockImage = (image: Partial<Image> = {}): Image => ({
 });
 ```
 
-Find other mock factories to follow the repo's naming pattern. Generic file pattern: `<type>.mock.ts`, name pattern: `mock<Type>`.
+Find other mock factories to follow the repo's naming pattern. Otherwise, prefer: file pattern `{type}.mock.ts`, name pattern `mock{Type}`
 
 Always extract mocks into separate files. Never keep them for a single suite or in the same file as the type.
 
-Always use `Partial` for the argument, return a full type:
+Always use `Partial` for the argument. Return a full type:
 `const mockScene = (params: Partial<Scene> = {}): Scene => ...`
 
-When a type has nested objects, extract into other mock factories. 
+When a type has nested objects, extract the nested objects into other mock factories.
 ```ts
 function mockMyType(params: Partial<MyType> = {}): MyType {
   return { value1: 0, value2: '', ...params };

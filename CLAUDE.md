@@ -15,8 +15,9 @@ Files:
 - `naming.md` - Complete.
 - `test-names.md` - A list of test names to test against `naming.md`. Internal use only
 - `what-to-test.md` - Populated but redundant for usecase. Needs review and cuts.
-- `codestyle.jest.md` - Scaffold. Marked draft, asks the agent for feedback after use. Needs review, cuts and jest API check. Added: factory file location rule (public API type factory needs its own `.mock.ts` file, private type factory stays inline).
-- `mock-factory.md` - New, draft, runner-agnostic. Signature and body shape for a `<type>.mock.ts` factory, derived from `libs/main/shared/data-access/data-access-mocks/src/data/` in snap-gallery-frontend. Flags a real clobbering bug in that repo's `snapshot.mock.ts` (nested delegation placed before `...params`) as the motivating example for the ordering rule. Needs review after first real use.
+- `codestyle.jest.md` - Scaffold. Marked draft, asks the agent for feedback after use. Proofread done: fixed jest matcher examples, dropped stale `toHaveBeenCalledOnceWith`/`toBeTrue` rule, unified "public API"/"public interface" to "public interface", relaxed factory naming to repo variants. Still needs cuts and factory file location rule review.
+- `mock-factories.md` - New, draft, runner-agnostic. Signature and body shape for a `<type>.mock.ts` factory, derived from `libs/main/shared/data-access/data-access-mocks/src/data/` in snap-gallery-frontend. Flags a real clobbering bug in that repo's `snapshot.mock.ts` (nested delegation placed before `...params`) as the motivating example for the ordering rule. Naming rule relaxed to repo variants (`mock<Type>`, `getMock<Type>`, `getMocked<Type>`). Needs review after first real use.
+- `angular-suite-structure.jest.md` - Draft. Declare/Baseline/Specialize suite structure. Proofread done: fixed typos and comma splices, added `// todo: remove` above the temp smoke test to flag its `should...` name as exempt from `naming.md`.
 - Not created, but referenced by `SKILL.md`: `new-angular-suite`, `components`, `mocking-pattern` for each runner, plus `codestyle` for vitest and jasmine.
 
 Open question: `codestyle.jest.md` holds three runner specific lines. One `codestyle.md` plus a short per-runner appendix may cost fewer tokens than three near-copies.
