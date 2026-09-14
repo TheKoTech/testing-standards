@@ -67,7 +67,10 @@ it('reports no scenes while a second load is pending', () => {
 
 ## Other
 
-Independent, isolated tests signal individual regressions, which increases signal value. Instantiate the tested entity inside the test, after the test-specific mocks. Never share global state between tests. State from a passed test can create false negatives or positives. Mock every dependency of the SUT.
+No untyped variables. `any` and `unknown` break on refactor or suppress potential regressions. 
+- `ngMocks.findInstance` always produces `any`.
+
+Independent, isolated tests signal individual regressions, which increases signal value. Declare the tested entity inside the test with an explicit type, after the test-specific mocks. A suite-level variable holds a live instance after the TestBed reset, so a missed assignment passes on stale state. Never share global state between tests. State from a previous test can create false negatives or positives. Mock every dependency of the SUT.
 
 Always prefer mock factories over plain objects for mocking types. Mock factories reduce boilerplate, easy to fix on refactor or type change, improve readability. If a mock factory for your type does not exist, create one. Common names: `mock{Type}`, `getMock{Type}`, `getMocked{Type}`. Common file names: `{type}.mock.ts` `mock-{type}.ts`.
 

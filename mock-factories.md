@@ -12,6 +12,7 @@ const mockImage = (image: Partial<Image> = {}): Image => ({
   url: '',
   version: 0,
   createdAt: new Date().toISOString(),
+  fileName: 't.png' // keep values as minimal as possible to pass all suites passively
   ...image,
 });
 ```
