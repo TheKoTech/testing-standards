@@ -16,7 +16,8 @@ Rules below *usually* result in higher test value. If following a rule lowers it
 
 Replace {runner} with vitest, jest or jasmine. Default: vitest. Read all files that apply. Read all releavant:
 
-- ./naming.md when editing or reviewing test case names — exists
-- ./what-to-test.md when deciding what code to cover or reviewing cases — exists
-- ./angular-suite-structure.{runner}.md when creating a new angular test suite, mocking dependencies or reviewing a test sutie
-- ./codestyle.{runner}.md when editing or reviewing individual cases. It describes all best practices and how to fix anti-patterns — jest exists as draft, rest missing
+- ./naming.md when editing or reviewing test case names — done
+- ./what-to-test.md when deciding what code to cover or reviewing cases — done
+- ./mock-factories.md when creating or reviewing mock factories — draft
+- ./angular-suite-structure.{runner}.md when creating a new angular test suite, mocking dependencies or reviewing a test sutie - jest draft
+- ./codestyle.{runner}.md when editing or reviewing individual cases. It describes all best practices and how to fix anti-patterns — jest draft

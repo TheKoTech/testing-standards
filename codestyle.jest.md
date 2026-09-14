@@ -6,30 +6,31 @@ Rules for a single test case. Names: ./naming.md. Case choice and assertions: ./
 
 ## Phases
 
-A test has three phases in order: arrange, act, assert. Separate them with a blank line. Add `// arrange`, `// act`, `// assert` comments only when a phase spans several lines.
-
-Keep all three phases in the `it` body. A helper that runs the act or the assert hides the test.
+A test has exactly three phases in order: arrange, act, assert. Separate them with a blank line. A test with phases of more than 2-3 statements, with whitespace or blank lines inside phases needs `// arrange`, `// act`, `// assert` comments to improve readability.
 
 ```ts
-// x hidden phases: the reader must open the helper to learn the rule
-const check = (locale: string, expected: string) => {
-  setLocale(locale);
-  expect(service.getBadgePath()).toContain(expected);
-};
-it('Russian locale selects a Russian badge', () => check('ru', 'light-ru'));
+it('Unloaded profile has no empty required fields', () => {
+  const mandatoryFields = getMockedMandatoryProfileField();
 
-// + phases visible in the test
-it('Russian locale selects a Russian badge', () => {
-  setLocale('ru');
-  const service = new BadgeService(mockConfig);
+  const result = ProfileRequiredService.hasEmptyRequiredFields(null, mandatoryFields);
 
-  const path = service.getBadgePath();
-
-  expect(path).toContain('light-ru');
+  expect(result).toBeFalse();
 });
 ```
 
-## One action
+All phases must stay inside `it`/`test` body. Test factories are strictly banned as they disrupt the natural reading top-down direction:
+
+```ts
+const check = (locale: string, expected: string) => {
+  setLocale(locale);
+
+  expect(service.getBadgePath()).toContain(expected);
+};
+
+it('Russian locale selects a Russian badge', () => check('ru', 'light-ru'));
+```
+
+The comment labels are all-or-nothing per test: add all three or none. A missing label confuses the reader.
 
 Act runs one call. Two calls mean the test covers two rules, or the public API leaks internals. Split the test, or report the API problem to the user. Exception: the rule is about the sequence.
 
@@ -40,58 +41,64 @@ service.renameUser(userId, clean);
 
 // + one action, the SUT normalizes
 service.renameUser(userId, '  John  ');
+
+// + testing for duplicates 
+service.removeItem(123)
+service.removeItem(123)
+
+// + idempotency
+service.addItem(123);
+service.addItem(456);
+jest.advanceTimersByTime(1000);
+
+expect(mockCartApi.sync).toHaveBeenCalledOnceWith([123, 456]);
 ```
 
-## Isolation
-
-Create the SUT inside the test, after the test specific mocks. A shared instance ignores them.
-
-Never share mutable state between tests. State from a passed test can fail the next one.
-
-Mock every dependency of the SUT.
-
-## No logic
-
-A test body holds no `if`, no loop, no `try` and no computed expected value. Logic can fail and hides the rule. Write expected values as literals. Split branches into separate tests.
+Multiple assertion phases or `expect` calls outisde the assert phase test two behaviors in one test. Such tests fail for more than one reason, which reduces signal value.
 
 ```ts
-// x branch inside the test
-if (expected) expect(result).toBeTruthy();
-else expect(result).toBeFalsy();
+it('reports no scenes while a second load is pending', () => {
+  store.load(request);
+  advanceTimersByTime(300);
+  expect(store.hasScenes()).toBe(true); // different behavior assertion should be extracted
+
+  store.load(otherRequest);
+  advanceTimersByTime(300);
+
+  expect(store.hasScenes()).toBe(false);
+});
 ```
 
-## Parameterized tests
+## Other
 
-Use `it.each` for one rule with several inputs. One table per outcome. Mixed outcomes force an `expected` column and a vague name.
+Independent, isolated tests signal individual regressions, which increases signal value. Instantiate the tested entity inside the test, after the test specific mocks. Never share global state between tests. State from a passed test can create false negatives or positives. Mock every dependency of the SUT.
 
+Always prefer mock factories over plain objects for mocking types. Common names: `getMockedMyType` or `mockMyType` in `my-type.mock.ts`. Mock factories reduce boilerplate, easy to fix on refactor or type change, improve readability. If a mock factory for your type doesn't exist, create one.
+
+A test body holds no `if`, no loops, no `try` and no computed expected values. Logic can fail and reduces readability. Prefer expected values as literals. Split branches into separate tests.
+
+Prefer `it.each` for one rule with several inputs. One table per outcome. Mixed outcomes force an `expected` column and a vague name. Tables hold input data only. A name or a description column belongs in the test name.
 ```ts
-// x one table, two outcomes, name states neither
-it.each([[-1, false], [1, true]])('Validates delivery date', (days, expected) => ...);
-
 // + one table per outcome
 it.each([1, 7, 28])('Delivery within one month is valid: %i days', (days) => ...);
 it.each([-1, 0, 29])('Delivery outside one month is invalid: %i days', (days) => ...);
+
+// x one table, two outcomes, name states neither
+it.each([[-1, false], [1, true]])('Validates delivery date', (days, expected) => ...);
 ```
 
-Tables hold input data only. A name or a description column belongs in the test name.
+Only assert public interface. Treat tested system as a black box. Mocking or tinkering with internals lowers coverage and breaks on refactor, which lowers value. When testing a UI component, test against its template as its public API.
 
-## Factories
-
-Factories build data, never lifecycle. A factory takes a partial override and returns a full object.
-
-```ts
-const getMockUser = (overrides: Partial<User> = {}): User => ({ id: 0, name: '', ...overrides });
-```
-
-Repeated object literals in a table or an arrange phase need a factory.
-
-A factory for a type from the lib's public API needs its own `<type>.mock.ts` file for reuse by other suites. A factory for a type private to one suite stays inline.
+Do not assert interaction with stubs. Stubs are getters, mocks are getters and setters. Getting data is not observed behavior, it's how behavior is achieved. Exception: heavy actions like GET requests do not change state, but they're unpredictable and can take time to complete.
+- `localStorage.getItem` - stub
+- `localStorage.setItem` - mock
 
 ## Jest API
 
 - Type mocks as `jest.Mocked<T>`. `any` removes type checks and editor support.
 - `toHaveBeenCalledOnceWith` and `toBeTrue` do not exist in jest. Use `toHaveBeenCalledTimes(1)` with `toHaveBeenCalledWith`, and `toBe(true)`.
 - `jest.clearAllMocks()` in `beforeEach` clears call history between tests.
+- Check the inferred type of anything a helper hands you: the SUT from `ngMocks.findInstance(...)` / `TestBed.inject(...)`, a mock from `MockService(...)`, a value from a factory. If it resolves to `any`, the generic did not apply — add an explicit type argument (`ngMocks.findInstance<MyStore>(MyStore)`) or annotate the variable. An `any` SUT type-checks every call, so a renamed method or a changed signature fails silently instead of failing the build.
 
 ## Comments
 
