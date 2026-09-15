@@ -11,7 +11,7 @@ Install: the repo is the skill directory. `~/.agents/skills/unit-testing-standar
 Files:
 
 - `old SKILL.md` - reference. Must not be edited. Ships inside the skill directory, so an agent can find it and follow stale rules.
-- `SKILL.md` - core and navigation. Mostly complete. Missing: agent workflows, general usage guidance, review checklist from `old SKILL.md`. Rules list labels each referenced file exists or missing.
+- `SKILL.md` - core and navigation. Mostly complete. Missing: agent workflows, general usage guidance, review checklist from `old SKILL.md`. Rules list labels each referenced file exists or missing. Fixed: file list used `./file.md` relative paths; Read tool needs absolute paths, so agents were falling back to `cat`. Now instructs building the absolute path from the base directory and using Read.
 - `naming.md` - Complete.
 - `test-names.md` - A list of test names to test against `naming.md`. Internal use only
 - `what-to-test.md` - Populated but redundant for usecase. Needs review and cuts.

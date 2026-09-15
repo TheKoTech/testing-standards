@@ -41,5 +41,5 @@ Variables in names must be descriptive. Improves clarity.
 Root `describe()` block must include tested entity. It breaks no-entity rule, but useful to find the suite.
 `BillingService`, `FormComponent`, `highlightSearchMatches`
 
-Use nested `describe()` blocks to group tests by behavior.
+Use nested `describe()` blocks to group tests by behavior. Use as test group name. Do not use as a prefix for tests.
 `Balance updates`, `Form validation`, `Protects against XSS attacks`

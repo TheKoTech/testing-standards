@@ -1,7 +1,6 @@
 ---
 name: unit-testing-standards
 description: Describes codestyle and rules on writing or reviewing unit tests. Use when reviewing, editing, planning or debugging unit vitest/jest/jasmine tests
-disable-model-invocation: true
 ---
 
 # Unit Testing Standards
@@ -14,10 +13,10 @@ In larger codebases regressions are more frequent and fixing them can cause more
 
 Rules below *usually* result in higher test value. If following a rule lowers it or makes no difference, ignore the rule.
 
-Replace {runner} with vitest, jest or jasmine. Default: vitest. Read all files that apply. Read all releavant:
+Replace {runner} with vitest, jest or jasmine per project. Each file below is relative to this skill's base directory, given above. Build the absolute path and read it with the Read tool, not a shell command. Read only the relevant files for your task:
 
-- ./naming.md when editing or reviewing test case names — done
-- ./what-to-test.md when deciding what code to cover or reviewing cases — done
-- ./mock-factories.md when creating or reviewing mock factories — draft
-- ./angular-suite-structure.{runner}.md when creating a new angular test suite, mocking dependencies or reviewing a test sutie - jest draft
-- ./codestyle.{runner}.md when editing or reviewing individual cases. It describes all best practices and how to fix anti-patterns — jest draft
+- naming.md when editing or reviewing test case names — done
+- what-to-test.md when deciding what code to cover or reviewing for coverage — done
+- mock-factories.md when creating or reviewing mock factories — done
+- angular-suite-structure.{runner}.md when creating a new angular test suite, mocking global suite dependencies or reviewing a test sutie - jest draft, rest missing
+- codestyle.{runner}.md when editing or reviewing code inside test bodies. It describes best case-specific practices and how to fix anti-patterns - jest draft, rest missing

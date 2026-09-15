@@ -1,8 +1,6 @@
 # Mock Factories
 
-> **Draft.** This file is under development. After you apply it, report to the user: rules you found unclear, rules that conflict with another file, and rules you ignored with the reason.
-
-A mock factory creates an empty instance that satisfies a type, but lets you override all parameters. The values must be empty to let a suite pass, but be generic so that they are not used to assert.
+A mock factory creates an empty instance that satisfies a type, but lets you override all parameters. The values must be empty to let a suite pass, but generic so that they are not used to assert.
 
 Mock factories improve maintainability and readability, and reduce boilerplate. When the type changes, the factory defines a new empty value so that all tests relying on the type pass. When mocking complex types, consumer only specifies fields they need or none at all.
 

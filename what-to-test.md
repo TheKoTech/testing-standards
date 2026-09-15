@@ -4,7 +4,7 @@ Not everything needs to be tested. Value comes from protected behavior rules. Co
 
 ## Approach
 
-Treat tested system as a black box. Test it strictly against its public interface. Testing and mocking private fields makes tests fragile to refactoring and cover less code. Therefore, cover a rule through widest public entry point that contains it to maximize test value.
+Treat tested system as a black box. Test it strictly against its public interface. Testing and mocking private fields makes tests fragile to refactoring and cover less code. Therefore, cover a rule through widest public entry point that contains it to maximize test value. For UI components, prefer emulating user interaction via events instead of calling handlers for maximum value.
 
 ## Choosing code
 
@@ -22,13 +22,13 @@ Cover a fixed bug with a test - it means the rule had no protection.
 
 Skip trivial code. Trivial code returns a value or forwards a call, with no branch and no rule. A test for it catches no regression and adds maintenance cost.
 ```ts
-// skip: no rule to protect
+// no rule to protect
 getFullName() {
   return this.first + ' ' + this.last
 }
-// skip: delegation
+// delegation
 getDiscount(order: Order) {
-  return this.pricingService.getDiscount(order)
+  this.pricingService.getDiscount(order)
 }
 ```
 
