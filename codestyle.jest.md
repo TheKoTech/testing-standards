@@ -2,7 +2,7 @@
 
 ## Phases
 
-A test has exactly three phases in order: arrange, act, assert. Separate them with a blank line. A test with phases of more than 2-3 statements, with whitespace or blank lines inside phases needs `// arrange`, `// act`, `// assert` comments to improve readability.
+A test has exactly three phases in order: arrange, act, assert. Separate them with a blank line. A test with phases of more than 2-3 statements, with whitespace or blank lines inside phases needs `// Arrange`, `// Act`, `// Assert` comments to improve readability.
 ```ts
 it("Unloaded profile has no empty required fields", () => {
   const mockedFields = getMockedField();
@@ -29,7 +29,7 @@ it('Each project param gets its own selection control', () => {
 });
 ```
 
-All phases must stay inside `it`/`test` body. Test factories are banned as they disrupt the natural top-down reading direction. Use parameterized tests instead.
+All phases must stay inside `it`/`test` body. Test factories are banned as they disrupt the natural top-down reading direction, harder to maintain and understand. Use parameterized tests instead.
 ```ts
 const check = (locale: string, expected: string) => {
   setLocale(locale);
@@ -41,9 +41,9 @@ const check = (locale: string, expected: string) => {
 it("Russian locale selects a Russian badge", () => check("ru", "light-ru"));
 ```
 
-The comment labels are all-or-nothing per test: add all three or none. A missing label confuses the reader. If all suite tests have them, include for new ones too to keep it consistent. All test code falls under at least one phase.
+AAA comments are all-or-nothing per test: add all three or none. A missing label confuses the reader. If all suite tests have them, include for new ones too to keep it consistent. All test code falls under at least one phase.
 
-Act runs one call of the tested entity's methods. Two calls mean the test covers two rules, or the public interface leaks internals. Split the test, or report the API problem to the user. Exception: the rule is about the sequence.
+One test - one unit of behavior. Two method calls could mean the test covers two rules, or the public interface leaks internals. Split the test, or report the interface problem to the user. Exception: the rule is about the sequence.
 ```ts
 // x two actions
 const clean = service.normalizeName("  John  ");
