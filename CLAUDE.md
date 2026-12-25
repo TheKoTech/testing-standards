@@ -18,8 +18,10 @@ Files:
 - `codestyle.jest.md` - Scaffold. Marked draft, asks the agent for feedback after use. Proofread done: fixed jest matcher examples, dropped stale `toHaveBeenCalledOnceWith`/`toBeTrue` rule, unified "public API"/"public interface" to "public interface", relaxed factory naming to repo variants. Still needs cuts and factory file location rule review.
 - `mock-factories.md` - New, draft, runner-agnostic. Signature and body shape for a `<type>.mock.ts` factory, derived from `libs/main/shared/data-access/data-access-mocks/src/data/` in snap-gallery-frontend. Flags a real clobbering bug in that repo's `snapshot.mock.ts` (nested delegation placed before `...params`) as the motivating example for the ordering rule. Naming rule relaxed to repo variants (`mock<Type>`, `getMock<Type>`, `getMocked<Type>`). Needs review after first real use.
 - `angular-suite-structure.jest.md` - Draft. Declare/Baseline/Specialize suite structure. Proofread done: fixed typos and comma splices, added `// todo: remove` above the temp smoke test to flag its `should...` name as exempt from `naming.md`.
-- Not created, but referenced by `SKILL.md`: `new-angular-suite`, `components`, `mocking-pattern` for each runner, plus `codestyle` for vitest and jasmine.
+- `angular-suite-structure.jasmine.md` - Draft. Same Declare/Baseline/Specialize structure as the jest file. Adds jasmine rules from badge component tests: `ngMocks.autoSpy('jasmine')`, getter spies, `withArgs` routing, token providers, `overrideProvider` order, `MockComponent` children and a Verify section.
+- `codestyle.jasmine.md` - Draft. Near-copy of `codestyle.jest.md` with jasmine examples (`tick`, `forEach` tables, `jasmine.SpyObj`). Adds one rule on weak matchers and a Jasmine appendix. Not reviewed by the maintainer yet.
+- Not created, but referenced by `SKILL.md`: `new-angular-suite`, `components`, `mocking-pattern` for each runner, plus `codestyle` and `angular-suite-structure` for vitest.
 
-Open question: `codestyle.jest.md` holds three runner specific lines. One `codestyle.md` plus a short per-runner appendix may cost fewer tokens than three near-copies.
+Open question: `codestyle.jest.md` and `codestyle.jasmine.md` differ in a few runner specific lines. One `codestyle.md` plus a short per-runner appendix may cost fewer tokens than two or three near-copies. The weak matcher rule and the Verify section are runner agnostic and may belong in `SKILL.md`.
 
 Update this list as you make changes. If more than a single sentence, do three iterative passes of rigorous self-review to compact changes.

@@ -8,6 +8,8 @@ Tests are structured in 3 phases:
 - Baseline. Assign empty values to mocks like `''`, `id: 0`, `[]`. Empty values are used as a minimal setup for tests and must not be used for assertion.
 - Specialize. All test-specific values, mocks and actions must be contained within the test.
 
+Always create test doubles with a maintained mocking library when the repo has one, for example ng-mocks. Avoid abandoned libraries like ts-mockito, even when the repo uses them. Without a library, use plain runner spies.
+
 Reset all global state for each test. Mocks are declared once and reassigned per test. It reduces boilerplate and improves maintainability. Tested entity is declared inside each test. Tests might override mocks, therefore assignment must be inside each test. Tested entity defined globally can create flaky tests or miss regressions if a test does not reassign it.
 
 ```ts
@@ -60,3 +62,7 @@ it("temp: should create", () => {
   expect(ngMocks.findInstance<MyService>(MyService)).toBeTruthy();
 });
 ```
+
+## Verify
+
+Prove that each test guards its rule. Break the rule in the source, run the suite and expect at least one failure. Revert the change. A suite that stays green protects nothing.

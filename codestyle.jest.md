@@ -29,7 +29,7 @@ it('Each project param gets its own selection control', () => {
 });
 ```
 
-All phases must stay inside `it`/`test` body. Test factories are banned as they disrupt the natural top-down reading direction, harder to maintain and understand. Use parameterized tests instead.
+All phases must stay inside `it`/`test` body. Test factories are banned as they disrupt the natural top-down reading direction, are harder to maintain and understand. Use parameterized tests instead.
 ```ts
 const check = (locale: string, expected: string) => {
   setLocale(locale);
