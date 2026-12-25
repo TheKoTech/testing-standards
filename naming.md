@@ -21,9 +21,6 @@ Keep names concise but informative. Names must fully explain the behavior but no
 `A valid user is renamed successfully when given a valid name` → `Renames user with a valid name` - simple rule, short name
 `Updates balance` → `Purchasing for an order deducts funds from the user's balance` - complex rule, long name
 
-Test name states one unit of behavior for maintainability and focused failures. Names that join behavior with "and" signals the test checks too much and should split.
-`Cart is emptied and total resets after checkout` → `Cart is empty after checkout completes`, `Total resets after checkout completes`
-
 Do not use non-standard abbreviations, they reduce clarity.
 `Opening a non-existing page redirects to 404 page` → `Opening a non-existing page redirects to not found page`
 `Maps addr DTO` → `Maps address DTO`

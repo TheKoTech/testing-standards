@@ -42,7 +42,7 @@ Cover empty, absent and failed input when the code branches on it: null, empty l
 Cover boundaries of a rule, not the middle of a range that always produces the same result. Test the values where behavior changes.
 `Blocks orders over 100` → cover 100 (allowed) and 101 (blocked), not 50 and 200 alone.
 
-One unit of behavior - one test. A test of two rules fails ambiguously and costs more to maintain. Duplicate tests of one rule bring no value, so merge or delete them.
+Duplicate tests of one rule bring no value, so merge or delete them.
 
 Cover a sequence of calls when the rule is about the sequence: idempotency, ordering, debounce, retry. One call proves nothing here.
 `Duplicate purchase requests for the same item are ignored` → call the purchase twice, expect one request
