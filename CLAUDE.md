@@ -1,4 +1,4 @@
-This repo is a rewrite of a monolith `old SKILL.md` into separate files. Goal: minimize token usage, increase quality, revisit and refine rules. It covers unit tests and browser integration tests with mocked HTTP. Hard requirements:
+Goal of this skill: minimize token usage, increase quality, revisit and refine rules. It covers unit tests and browser integration tests with mocked HTTP. Hard requirements:
 
 - All rules must be beneficial. If a rule adds a constraint for no benefit, it must be cut.
 - Aggressive token reduction. All new skill text must be as compact and dense as possible
@@ -12,8 +12,7 @@ Structure: a rule lives in one file, chosen by what it depends on. Any test: sha
 
 Files:
 
-- `old SKILL.md` - reference. Must not be edited. Ships inside the skill directory, so an agent can find it and follow stale rules.
-- `SKILL.md` - core, verification and navigation. Missing: review checklist from `old SKILL.md`. File list used `./file.md` relative paths before; Read tool needs absolute paths, so agents fell back to `cat`. Keep the instruction to build the absolute path.
+- `SKILL.md` - core, verification and navigation. File list used `./file.md` relative paths before; Read tool needs absolute paths, so agents fell back to `cat`. Keep the instruction to build the absolute path.
 - `naming.md` - Complete. The "one unit of behavior" rule moved to `unit-tests.md`.
 - `test-names.md` - A list of test names to test against `naming.md`. Internal use only
 - `what-to-test.md` - Needs review and cuts. The "one unit of behavior" rule moved to `unit-tests.md`.
